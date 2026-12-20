@@ -13,7 +13,7 @@ sw = sw.replace('__VERSION__', str(int(time.time())))
 open('sw.js', 'w', encoding='utf-8').write(sw)
 cred = ['# Créditos', '', 'Fotografías de producto con licencia libre (Wikimedia Commons, Pexels, Unsplash). Optimizadas a WebP.', '']
 if os.path.exists('assets/credits.json'):
-    for c in json.load(open('assets/credits.json', encoding='utf-8', errors='replace')):
+    for c in json.load(open('assets/credits.json', encoding='cp1252', errors='replace')):
         cred.append(f"- **{c.get('file')}** — {c.get('title','')} · {c.get('author','')} · {c.get('license','')} · {c.get('source_url','')}")
 cred += ['', '## Código y recursos', '- GSAP (vendor/gsap.min.js) — GreenSock Standard License, uso gratuito.',
          '- Fuentes: Playfair Display, Cormorant Garamond y Jost (SIL Open Font License) vía Fontsource.',
