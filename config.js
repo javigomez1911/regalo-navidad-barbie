@@ -48,43 +48,56 @@ export const CONFIG = {
   games: {
     memory: {
       pairs: 12,            // pares (24 cartas) + 1 carta trampa
-      timeSeconds: 70,      // tiempo total
-      maxErrors: 8,         // errores permitidos (pareja que no coincide)
-      shuffleEveryPairs: 3, // cada N pares, las cartas restantes se barajan
-      trapPenaltySeconds: 6,// segundos que resta la carta trampa
-      previewSeconds: 2.2,  // vistazo inicial a todas las cartas
+      timeSeconds: 90,      // tiempo total
+      maxErrors: 12,        // errores permitidos (pareja que no coincide)
+      shuffleEveryPairs: 4, // cada N pares, las cartas restantes se barajan
+      trapPenaltySeconds: 4,// segundos que resta la carta trampa
+      previewSeconds: 3,    // vistazo inicial a todas las cartas
       helpRevealSeconds: 2.5, // ayuda "Revelar": muestra todo (tiempo congelado)
-      mismatchShowMs: 650,  // tiempo que se ven dos cartas distintas
+      mismatchShowMs: 850,  // tiempo que se ven dos cartas distintas
     },
     rain: {
-      goal: 35,             // productos correctos a atrapar
-      lives: 3,             // vidas
+      goal: 28,             // productos correctos a atrapar
+      lives: 4,             // vidas
       listSize: 3,          // productos en la lista de objetivos
-      listChangeSeconds: 8, // la lista cambia cada N segundos
-      spawnPerSecStart: 1.4,// caída de objetos por segundo al inicio…
-      spawnPerSecEnd: 2.3,  // …y al final (sube con el progreso)
-      fallSpeedStart: 190,  // px/s al inicio (en pantalla de referencia 390px de ancho)
-      fallSpeedEnd: 330,    // px/s al final
-      targetShare: 0.5,     // % de objetos que son de la lista
-      brokenShare: 0.16,    // % de frascos rotos
+      listChangeSeconds: 10, // la lista cambia cada N segundos
+      spawnPerSecStart: 1.2,// caída de objetos por segundo al inicio…
+      spawnPerSecEnd: 1.8,  // …y al final (sube con el progreso)
+      fallSpeedStart: 160,  // px/s al inicio (en pantalla de referencia 390px de ancho)
+      fallSpeedEnd: 260,    // px/s al final
+      targetShare: 0.55,    // % de objetos que son de la lista
+      brokenShare: 0.12,    // % de frascos rotos
       windStartAtProgress: 0.5, // el viento aparece al llegar a esta fracción de la meta
-      windStrength: 90,     // px/s de desvío lateral (máx.)
+      windStrength: 55,     // px/s de desvío lateral (máx.)
       helpExtraLives: 1,    // ayuda: vidas extra
     },
     simon: {
-      goal: 10,             // pasos seguidos para ganar
-      stepMsStart: 720,     // ms por tono al inicio
-      stepMsEnd: 360,       // ms por tono en el paso final
+      goal: 8,              // pasos seguidos para ganar
+      stepMsStart: 780,     // ms por tono al inicio
+      stepMsEnd: 460,       // ms por tono en el paso final
       similarFromStep: 6,   // desde este paso entran los tonos muy parecidos
-      inputTimeoutMs: 6500, // tiempo máximo entre toques
+      inputTimeoutMs: 9000, // tiempo máximo entre toques
       helpSlowFactor: 1.7,  // ayuda: repetir la secuencia más lenta
+    },
+    brand: {
+      rounds: 8,            // marcas que se presentan
+      needed: 6,            // aciertos necesarios para ganar (se permiten rounds-needed fallos)
+      roundSeconds: 16,     // tiempo por marca (la imagen se va aclarando)
+      startBlock: 26,       // tamaño inicial del pixel (más alto = más borroso)
+      helpRemove: 2,        // ayuda 50/50: opciones incorrectas que se quitan
+    },
+    lips: {
+      timeSeconds: 40,      // tiempo para pintar
+      coverage: 0.88,       // % de labios que hay que cubrir
+      maxSpill: 0.22,       // exceso permitido fuera del contorno (fracción del área del labio)
+      brush: 13,            // radio del labial en px (en pantalla de 390 px)
     },
     puzzle: {
       size: 4,              // 4x4
-      maxMoves: 130,        // límite de movimientos (cada ficha desplazada cuenta 1)
-      timeSeconds: 150,     // tiempo máximo
-      previewSeconds: 5,    // la imagen de referencia se ve solo este tiempo
-      scrambleMoves: 70,    // movimientos de mezcla (siempre con solución garantizada)
+      maxMoves: 220,        // límite de movimientos (cada ficha desplazada cuenta 1)
+      timeSeconds: 240,     // tiempo máximo
+      previewSeconds: 6,    // la imagen de referencia se ve solo este tiempo
+      scrambleMoves: 40,    // movimientos de mezcla (siempre con solución garantizada)
       showNumbers: false,   // números en las fichas (false = más difícil)
       helpFreezeSeconds: 8, // ayuda: congela el tiempo y muestra la foto
     },
@@ -92,7 +105,7 @@ export const CONFIG = {
 
   // ---------- Ruleta ----------
   wheel: {
-    blankChancePercent: 25,   // probabilidad total de caer en "sin premio" (~25%)
+    blankChancePercent: 15,   // probabilidad total de caer en "sin premio"
     spinSeconds: 7.2,         // duración del giro
     // Segmentos SIN premio (se reparten entre los premios). Puedes poner más o menos.
     blanks: [

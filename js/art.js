@@ -75,6 +75,16 @@ const ART = {
     <path d="M74 112q26-8 52 0v52q0 8-8 8H82q-8 0-8-8z" fill="#f8c5d1" opacity=".7"/><circle cx="100" cy="132" r="14" fill="#fff" opacity=".85"/><path d="M100 124c4 5 6 8 0 14-6-6-4-9 0-14z" fill="#d8607a"/>
     <circle cx="160" cy="166" r="18" fill="#fff" stroke="#e9d4cc" stroke-width="2"/><circle cx="160" cy="166" r="11" fill="none" stroke="#f0e2dc" stroke-width="2" stroke-dasharray="2 3"/>`,
     `<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0f4"/><stop offset="1" stop-color="#f6c6d2"/></linearGradient>`),
+  gem: wrap(`
+    <path d="M56 78h88l30 30-74 76L26 108z" fill="url(#gm)"/><path d="M26 108h148L100 184z" fill="#9ed8e6" opacity=".55"/>
+    <path d="M56 78l-30 30h148l-30-30M80 78l-18 30 38 76 38-76-18-30M100 78l-20 30M100 78l20 30M62 108l38 76M138 108l-38 76" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".8" stroke-linejoin="round"/>
+    <path d="M60 90l14-8" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><path d="M158 60l4-14 4 14 14 4-14 4-4 14-4-14-14-4z" fill="#fff"/><path d="M44 52l3-9 3 9 9 3-9 3-3 9-3-9-9-3z" fill="#fff" opacity=".8"/>`,
+    `<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fcff"/><stop offset=".5" stop-color="#bfe8f2"/><stop offset="1" stop-color="#7fc4d8"/></linearGradient>`),
+  lips: wrap(`
+    <path d="M24 98C46 76 70 60 90 58c6-1 7 6 10 8 3-2 4-9 10-8 20 2 44 18 66 40-22 40-50 52-76 52S46 138 24 98z" fill="url(#lq)"/>
+    <path d="M24 98c52 14 100 14 152 0" stroke="#7a0f26" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M60 78q18-12 34-10M110 130q22 8 40-6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>`,
+    `<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4284a"/><stop offset="1" stop-color="#a3122f"/></linearGradient>`),
   broken: wrap(`
     <path d="M64 168V108q0-14 12-20l8-30h32l8 30q12 6 12 20v60q0 10-10 10H74q-10 0-10-10z" fill="url(#br)" stroke="#6f8a82" stroke-width="2.5"/>
     <path d="M84 58l6 14 10-18 8 20 8-16" fill="#2a0f17"/><path d="M84 58h32l-4 18-8-12-8 14-6-10z" fill="url(#br)" stroke="#6f8a82"/>
@@ -88,7 +98,8 @@ const ART = {
 };
 
 export const A = { img: {}, src: {}, photo: {}, cut: {}, ready: false };
-export const ALL_KEYS = [...Object.keys(CONFIG.products), 'broken'];
+const ARTONLY = ['broken', 'gem', 'lips'];
+export const ALL_KEYS = [...Object.keys(CONFIG.products), ...ARTONLY];
 export const artUrl = (k) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[k] || ART.lipstick);
 
 function loadImg(src) {
@@ -107,7 +118,7 @@ export async function preload(onProgress) {
   try { const r = await fetch('assets/prizes/manifest.json'); if (r.ok) have = await r.json(); } catch (e) {}
   await Promise.all(ALL_KEYS.map(async (k) => {
     let img = null, photo = false;
-    if (k !== 'broken' && (!have || have.prizes.includes(k))) { img = await loadImg(`assets/prizes/${k}.webp`); photo = !!img; }
+    if (!ARTONLY.includes(k) && (!have || have.prizes.includes(k))) { img = await loadImg(`assets/prizes/${k}.webp`); photo = !!img; }
     if (!img) img = await loadImg(artUrl(k));
     A.img[k] = img; A.src[k] = photo ? `assets/prizes/${k}.webp` : artUrl(k); A.photo[k] = photo; A.cut[k] = detectAlpha(img) || !photo;
     onProgress && onProgress(++done / ALL_KEYS.length);

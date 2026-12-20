@@ -1,5 +1,5 @@
 // Service worker: juega sin conexión. Se regenera con tools/build_meta.py
-const CACHE = 'tocador-barbie-1797804651';
+const CACHE = 'tocador-barbie-1797805863';
 const FILES = [
  "./",
  "index.html",
@@ -30,6 +30,8 @@ const FILES = [
  "fonts/playfair-display-latin-400-italic.woff2",
  "fonts/playfair-display-latin-400-normal.woff2",
  "fonts/playfair-display-latin-700-normal.woff2",
+ "js/games/brand.js",
+ "js/games/lips.js",
  "js/games/memory.js",
  "js/games/puzzle.js",
  "js/games/rain.js",

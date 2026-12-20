@@ -12,7 +12,7 @@ export function createGameScreen(el, def, nav) {
   const head = h('header', { class: 'g-head' });
   const btnPause = h('button', { class: 'icon-btn', 'aria-label': 'Pausa' }, h('span', { class: 'ico-pause' }));
   const btnBack = h('button', { class: 'icon-btn', 'aria-label': 'Volver' }, '‹');
-  const title = h('div', { class: 'g-title' }, h('small', {}, `Minijuego ${def.no} de 4`), h('b', {}, def.title));
+  const title = h('div', { class: 'g-title' }, h('small', {}, `Minijuego ${def.no} de 6`), h("b", {}, def.title));
   const coinsEl = h('div', { class: 'g-coins', title: 'Fichas' });
   head.append(btnBack, title, coinsEl);
   const hud = h('div', { class: 'g-hud' });

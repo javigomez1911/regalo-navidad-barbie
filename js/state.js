@@ -6,7 +6,7 @@ import { CONFIG } from '../config.js';
 
 const KEY = 'neceser-barbie-v1';
 const SALT = 'ricardo♥barbie·2026·neceser';
-export const IDS = ['memory', 'rain', 'simon', 'puzzle'];
+export const IDS = ['memory', 'rain', 'simon', 'puzzle', 'brand', 'lips'];
 
 function hash(str) { // cyrb53
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
@@ -51,6 +51,7 @@ export const store = {
     let d = read();
     if (d === 'bad') d = tamperedState();
     if (!d) d = fresh();
+    IDS.forEach((id) => { if (!d.games[id]) d.games[id] = { left: CONFIG.attemptsPerGame, status: 'open', helps: 0, runs: 0, inRun: false }; });
     // Una recarga a mitad de intento = ese intento ya estaba cobrado → se da por perdido.
     IDS.forEach((id) => {
       const g = d.games[id];

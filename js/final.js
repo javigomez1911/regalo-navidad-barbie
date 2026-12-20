@@ -26,7 +26,7 @@ export function createFinal(el, nav) {
   el.append(title, stats, msg, list, actions);
 
   let text;
-  if (perfect) text = `¡Cuatro de cuatro, ${CONFIG.name}! Eres una leyenda del maquillaje.`;
+  if (perfect) text = `¡${IDS.length} de ${IDS.length}, ${CONFIG.name}! Eres una leyenda del maquillaje.`;
   else if (wins === 0) text = `Esta noche no hubo giros, ${CONFIG.name}, pero mira todo lo que brillaste. Lo importante es que lo intentaste con todo tu corazón.`;
   else if (!prizes.length) text = `Ganaste ${wins} ${wins === 1 ? 'juego' : 'juegos'}, ${CONFIG.name}. La ruleta no te dio premio esta vez, pero el mejor regalo ya lo tienes.`;
   else text = `${prizes.length} ${prizes.length === 1 ? 'regalo' : 'regalos'} y ${wins} ${wins === 1 ? 'juego ganado' : 'juegos ganados'}. ¡Qué noche, ${CONFIG.name}!`;

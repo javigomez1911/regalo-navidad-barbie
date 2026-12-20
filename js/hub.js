@@ -1,4 +1,4 @@
-// El tocador: menú principal con el espejo, los 4 minijuegos y la ruleta.
+// El tocador: menú principal con el espejo, los minijuegos y la ruleta.
 import { CONFIG } from '../config.js';
 import { store, IDS } from './state.js';
 import { sfx } from './audio.js';
@@ -10,10 +10,13 @@ import memory from './games/memory.js';
 import rain from './games/rain.js';
 import simon from './games/simon.js';
 import puzzle from './games/puzzle.js';
+import brand from './games/brand.js';
+import lips from './games/lips.js';
 
-export const GAMES = { memory, rain, simon, puzzle };
-const ICONS = { memory: 'palette', rain: 'brushes', simon: 'lipstick', puzzle: 'blush' };
-const BLURB = { memory: '12 pares · 70 s', rain: 'Atrapa lo de la lista', simon: '10 tonos seguidos', puzzle: 'Foto 4×4' };
+export const GAMES = { memory, rain, simon, puzzle, brand, lips };
+const ICONS = { memory: 'palette', rain: 'brushes', simon: 'lipstick', puzzle: 'blush', brand: 'gem', lips: 'lips' };
+const G = CONFIG.games;
+const BLURB = { memory: `${G.memory.pairs} pares · ${G.memory.timeSeconds} s`, rain: 'Atrapa lo de la lista', simon: `${G.simon.goal} tonos seguidos`, puzzle: 'Foto 4×4', brand: 'Marcas de lujo', lips: 'Pulso de artista' };
 
 export function createHub(el, nav, { mirror, instant } = {}) {
   el.classList.add('hub');
@@ -69,7 +72,7 @@ export function createHub(el, nav, { mirror, instant } = {}) {
   const bagBtn = h('button', { class: 'btn ghost', html: `Mi tocador${store.prizes().length ? ` <i class="badge">${store.prizes().length}</i>` : ''}` }); press(bagBtn, () => nav.bag());
   actions.append(wheelBtn, bagBtn);
   if (done) { const fin = h('button', { class: 'btn finish-cta' }, '✦ Resultado de la noche ✦'); press(fin, () => nav.final()); actions.prepend(fin); }
-  else if (store.wins() + IDS.filter((id) => store.game(id).status === 'locked').length === 4 && n === 0) { /* ya resuelto pero con giros */ }
+  else if (store.wins() + IDS.filter((id) => store.game(id).status === 'locked').length === IDS.length && n === 0) { /* ya resuelto pero con giros */ }
 
   const replay = h('button', { class: 'btn link tiny' }, 'Ver la intro otra vez'); press(replay, () => nav.intro());
   foot.append(replay);
