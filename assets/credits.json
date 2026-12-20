@@ -1,5 +1,40 @@
 [
  {
+  "file": "prizes/lipstick.webp",
+  "title": "File:Lapiz labial.jpg",
+  "author": "Jorge Barrios",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lapiz_labial.jpg"
+ },
+ {
+  "file": "prizes/gloss.webp",
+  "title": "File:Lip Gloss.JPG",
+  "author": "",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lip_Gloss.JPG"
+ },
+ {
+  "file": "prizes/blush.webp",
+  "title": "File:Rouge mac.jpg",
+  "author": "Liwe-photos Photography",
+  "license": "CC BY-SA 3.0 de",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Rouge_mac.jpg"
+ },
+ {
+  "file": "prizes/powder.webp",
+  "title": "File:Tangee Face Powder - DPLA - 08da22f42f776a4e1ac3b9da29f5097e (page 2).jpg",
+  "author": "George W. Luft Co",
+  "license": "Public domain",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Tangee_Face_Powder_-_DPLA_-_08da22f42f776a4e1ac3b9da29f5097e_(page_2).jpg"
+ },
+ {
+  "file": "prizes/foundation.webp",
+  "title": "File:Laura Mercier - Foundation primer.jpg",
+  "author": "Arienne McCracken",
+  "license": "CC BY-SA 2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Laura_Mercier_-_Foundation_primer.jpg"
+ },
+ {
   "file": "prizes/concealer.webp",
   "title": "File:FitMeConcealer.jpg",
   "author": "Köttbulleledaren",
