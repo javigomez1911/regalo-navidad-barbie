@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f3cfcb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tocador">
+<meta name="description" content="Un regalo de Navidad para Barbie.">
+<title>El Tocador de Barbie</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="bg"></canvas>
+  <div class="vignette"></div>
+  <main id="ui"></main>
+</div>
+<canvas id="fx"></canvas>
+<div id="flash"></div>
+<div id="modals"></div>
+<div id="toasts"></div>
+
+<button id="mute" aria-label="Silenciar o activar sonido" aria-pressed="false">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" fill-opacity=".25"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<div id="start" class="start">
+  <div class="start-inner">
+    <div class="start-mono">B</div>
+    <h1 id="start-title">El Tocador de Barbie</h1>
+    <div class="start-line"></div>
+    <div class="start-bar"><i id="start-bar"></i></div>
+    <button id="start-btn" class="btn big" disabled>Cargando…</button>
+    <p class="start-tip">Mejor con sonido · Inclina tu teléfono ✦</p>
+  </div>
+</div>
+
+<noscript><p style="padding:2rem;font-family:sans-serif">Este regalo necesita JavaScript activado ♥</p></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
