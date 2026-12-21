@@ -17,6 +17,6 @@ Fotografías de producto con licencia libre (Wikimedia Commons, Pexels, Unsplash
 
 ## Código y recursos
 - GSAP (vendor/gsap.min.js) — GreenSock Standard License, uso gratuito.
-- Fuentes: Playfair Display, Cormorant Garamond y Jost (SIL Open Font License) vía Fontsource.
+- Fuentes: Bodoni Moda, Italiana y Outfit (SIL Open Font License) vía Google Fonts.
 - Música y efectos: generados en el navegador con WebAudio (sin archivos).
 - Ilustraciones vectoriales de respaldo: propias (js/art.js).

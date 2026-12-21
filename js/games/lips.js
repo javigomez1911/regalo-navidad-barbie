@@ -97,7 +97,7 @@ export default {
         ctx.restore();
         // labial (cursor)
         if (px > -50) { ctx.save(); ctx.translate(px + 18 * S, py - 40 * S); ctx.rotate(0.45); const r = c.brush * S; ctx.fillStyle = '#241216'; ctx.beginPath(); ctx.roundRect(-r * 0.7, 6, r * 1.4, r * 2.2, 3); ctx.fill(); ctx.fillStyle = '#e3bc6a'; ctx.fillRect(-r * 0.78, 0, r * 1.56, 9); ctx.fillStyle = shade.c; ctx.beginPath(); ctx.moveTo(-r * 0.62, 0); ctx.lineTo(-r * 0.62, -r * 1.3); ctx.lineTo(r * 0.62, -r * 1.9); ctx.lineTo(r * 0.62, 0); ctx.closePath(); ctx.fill(); ctx.restore(); }
-        ctx.font = 'italic 500 18px "Cormorant Garamond", serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(122,58,76,.9)'; ctx.fillText(`Tono: ${shade.n}`, W / 2, oy + lw * 0.55 + 46);
+        ctx.font = 'italic 500 18px "Bodoni Moda", serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(122,58,76,.9)'; ctx.fillText(`Tono: ${shade.n}`, W / 2, oy + lw * 0.55 + 46);
       },
       useHelp() {
         if (state !== 'play') return false;

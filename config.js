@@ -12,7 +12,7 @@ export const CONFIG = {
 
   // Dedicatoria (se escribe sola en el espejo). Cada elemento es una línea.
   dedication: [
-    'Para Barbie,',
+    'Barbie,',
     'la luz de mi vida.',
     'Esta noche brillas tú.',
   ],

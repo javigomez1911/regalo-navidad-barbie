@@ -1,5 +1,5 @@
 // Service worker: juega sin conexión. Se regenera con tools/build_meta.py
-const CACHE = 'tocador-barbie-1797816720';
+const CACHE = 'tocador-barbie-1797818324';
 const FILES = [
  "./",
  "index.html",
@@ -23,13 +23,10 @@ const FILES = [
  "assets/icon-192.png",
  "assets/icon-512.png",
  "assets/icon-maskable-512.png",
- "fonts/cormorant-garamond-latin-500-italic.woff2",
- "fonts/jost-latin-300-normal.woff2",
- "fonts/jost-latin-400-normal.woff2",
- "fonts/jost-latin-500-normal.woff2",
- "fonts/playfair-display-latin-400-italic.woff2",
- "fonts/playfair-display-latin-400-normal.woff2",
- "fonts/playfair-display-latin-700-normal.woff2",
+ "fonts/bodoni-moda-italic.woff2",
+ "fonts/bodoni-moda-normal.woff2",
+ "fonts/italiana-normal.woff2",
+ "fonts/outfit-normal.woff2",
  "js/games/brand.js",
  "js/games/lips.js",
  "js/games/memory.js",
@@ -47,6 +44,7 @@ const FILES = [
  "js/main.js",
  "js/shell.js",
  "js/state.js",
+ "js/title.js",
  "js/ui.js",
  "js/wheel.js",
  "assets/prizes/manifest.json"

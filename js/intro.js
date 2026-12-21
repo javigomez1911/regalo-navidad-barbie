@@ -4,6 +4,7 @@ import { sfx } from './audio.js';
 import { fx, GOLDS, tilt } from './fx.js';
 import { h, wait, typewriter, press, tapper, toast } from './ui.js';
 import { A } from './art.js';
+import { playTitle } from './title.js';
 
 // ---------- Espejo con bombillas ----------
 export function makeMirror() {
@@ -70,40 +71,26 @@ export async function playIntro(screen) {
   const scene = h('div', { class: 'scene3d', html: build3D() });
   const orbit = h('div', { class: 'orbit' });
   const hint = h('div', { class: 'intro-hint' }, 'Toca el moño ✦');
-  const to = h('div', { class: 'intro-for' }, `Para ${CONFIG.name}`);
   const mir = makeMirror(); const mirWrap = h('div', { class: 'intro-mirror' }, mir.el);
   const enter = h('button', { class: 'btn big enter-btn' }, 'Entrar');
   const skip = h('button', { class: 'skip' }, 'Saltar ›');
-  screen.append(dark, glow, rays, beam, scene, orbit, to, mirWrap, hint, enter, skip);
+  screen.append(dark, glow, rays, beam, scene, orbit, mirWrap, hint, enter, skip);
   scene.style.setProperty('--S', S + 'px'); scene.style.setProperty('--H', HH + 'px'); scene.style.setProperty('--LH', LH + 'px'); scene.style.setProperty('--LS', LS + 'px');
 
   const q = (s) => scene.querySelector(s), qa = (s) => [...scene.querySelectorAll(s)];
   const rig = q('.rig'), lid = q('.lid3d'), bow = q('.bow3d'), folds = qa('.wallFold'), floor = q('.floor3d');
   const scale = Math.min(1.25, Math.max(0.8, Math.min(innerWidth / 390, innerHeight / 800)));
   gsap.set(scene, { scale, opacity: 0 }); gsap.set(lid, { y: -(HH / 2 + LH / 2) }); gsap.set(rig, { rotationX: -20, rotationY: -26 });
-  gsap.set([glow, rays, mirWrap, enter, hint, to, beam], { opacity: 0 });
+  gsap.set([glow, rays, mirWrap, enter, hint, beam], { opacity: 0 });
   gsap.set(mirWrap, { xPercent: -50, yPercent: -50, rotateX: 75, scale: 0.4, y: 140, transformPerspective: 900, transformOrigin: '50% 100%' });
   gsap.set(enter, { xPercent: -50, y: 20 }); enter.style.pointerEvents = 'none';
   gsap.set(beam, { xPercent: -50, transformOrigin: '50% 100%', scaleY: 0 });
 
-  // ---- prólogo cinematográfico: línea de luz → "Feliz Navidad" → el regalo cae ----
+  // ---- título cinematográfico: el polvo dorado forma "Feliz Navidad, Barbie" ----
   let ready = false;
-  const PRO = 4.6;
-  const pro = h('div', { class: 'prologue' }, h('i', { class: 'pro-line' }), h('div', { class: 'pro-t1' }, 'Feliz'), h('div', { class: 'pro-t2' }, 'Navidad'), h('div', { class: 'pro-t3' }, 'Para ti, ' + CONFIG.name + ' ♥'));
-  screen.append(pro);
-  const pl = pro.querySelector('.pro-line'), t1 = pro.querySelector('.pro-t1'), t2 = pro.querySelector('.pro-t2'), t3 = pro.querySelector('.pro-t3');
-  gsap.set([t1, t2, t3], { opacity: 0 }); gsap.set(pl, { scaleX: 0, opacity: 0 });
-  const ptl = gsap.timeline({ delay: 0.5 });
-  ptl.add(() => { sfx.sparkle(); }, 0).to(pl, { opacity: 1, scaleX: 1, duration: 1.1, ease: 'power3.inOut' }, 0)
-    .fromTo(t1, { opacity: 0, y: 18, letterSpacing: '1.2em', filter: 'blur(10px)' }, { opacity: 1, y: 0, letterSpacing: '0.5em', filter: 'blur(0px)', duration: 1.5, ease: 'power3.out' }, 0.5)
-    .fromTo(t2, { opacity: 0, scale: 1.35, filter: 'blur(16px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power3.out' }, 0.95)
-    .add(() => { pro.classList.add('shine'); sfx.whoosh(); const r = t2.getBoundingClientRect(); fx.burst(r.left + r.width / 2, r.top + r.height / 2, { n: 46, speed: 260, spread: 6.3, g: 30, life: 1.4, size: 10 }); }, 1.9)
-    .to(t3, { opacity: 1, duration: 1, ease: 'power1.out' }, 2.3)
-    .to(pl, { scaleX: 0, opacity: 0, duration: 0.8, ease: 'power2.in' }, 3.0)
-    .to([t1, t2, t3], { opacity: 0, y: -26, filter: 'blur(8px)', duration: 0.9, ease: 'power2.in', stagger: 0.06 }, 3.1)
-    .add(() => pro.remove(), 4.2);
-  const starDust = setInterval(() => { if (!ready) fx.sparkle(Math.random() * innerWidth, Math.random() * innerHeight * 0.8, 1); }, 140);
+  const title = playTitle(screen);
   gsap.set(glow, { opacity: 0 });
+  const starDust = setInterval(() => { if (!ready) fx.sparkle(Math.random() * innerWidth, Math.random() * innerHeight * 0.8, 1); }, 220);
 
   function appear() {
     if (skipped) return; ready = true; clearInterval(starDust); hint.classList.add('on');
@@ -115,9 +102,9 @@ export async function playIntro(screen) {
     gsap.timeline().to(glow, { opacity: 1, duration: 1.2 }, 0)
       .to(scene, { y: 0, rotation: 0, duration: 1.5, ease: 'bounce.out' }, 0.1)
       .add(() => { sfx.thud(); fx.vibrate(25); fx.burst(cx0, cy0 + 90, { n: 22, colors: ['#fff3c4', '#e3bc6a'], speed: 200, g: 60, life: 1, size: 12, spread: 3 }); }, 0.62)
-      .to(to, { opacity: 1, duration: 1 }, 1.2).to(hint, { opacity: 1, duration: 0.8 }, 2);
+      .to(hint, { opacity: 1, duration: 0.8 }, 2);
   }
-  gsap.delayedCall(PRO, appear);
+  title.promise.then(appear);
   const idleTick = () => { if (!opened) gsap.set(rig, { rotationY: -26 + Math.sin(performance.now() / 1300) * 12 + tilt.x * 14, rotationX: -20 + tilt.y * 6 }); };
   gsap.ticker.add(idleTick);
   const sparkTimer = setInterval(() => { const r = scene.getBoundingClientRect(); fx.sparkle(r.left + Math.random() * r.width, r.top + Math.random() * r.height * 0.8, 1); }, 330);
@@ -140,7 +127,8 @@ export async function playIntro(screen) {
       .to(bow, { y: -30, opacity: 0, duration: 0.5, ease: 'power1.in' }, 1.0)
       .to(qa('.rb'), { scaleX: 0, scaleY: 0, duration: 0.7, stagger: 0.04, ease: 'power2.in', transformOrigin: '50% 50%' }, 0.7)
       // 2) la tapa sale volando y sale la luz
-      .add(() => { sfx.whoosh(); fx.flash('rgba(255,243,196,.8)', 800); fx.vibrate(30); }, 1.7)
+      .add(() => { sfx.whoosh(); fx.flash('rgba(255,243,196,.8)', 800); fx.vibrate(30); const sk = h('i', { class: 'shock' }); screen.append(sk); setTimeout(() => sk.remove(), 1400); }, 1.7)
+      .fromTo(scene, { scale }, { scale: scale * 1.1, duration: 0.5, yoyo: true, repeat: 1, ease: 'power2.out' }, 1.7)
       .to(lid, { y: -(HH / 2 + LH / 2) - 330, rotationX: -50, rotationZ: -26, z: 260, opacity: 0, duration: 1.15, ease: 'power3.out' }, 1.7)
       .to(floor, { background: 'radial-gradient(circle,#fffbe0,#ffe08a 50%,#e3bc6a)', duration: 0.6 }, 1.7)
       .to(beam, { opacity: 1, scaleY: 1, duration: 0.9, ease: 'power2.out' }, 1.8)
@@ -176,7 +164,7 @@ export async function playIntro(screen) {
       .to([beam, rays], { opacity: 0.4, duration: 0.8 }, '<');
     await wait(5100); if (skipped) return;
     // 5) se despliega el tocador con sus luces
-    gsap.to(to, { opacity: 0, duration: 0.8 }); sfx.whoosh(); gsap.to(mirWrap, { opacity: 1, rotateX: 0, scale: 1, y: 0, duration: 1.3, ease: 'back.out(1.25)' });
+    sfx.whoosh(); gsap.to(mirWrap, { opacity: 1, rotateX: 0, scale: 1, y: 0, duration: 1.3, ease: 'back.out(1.25)' });
     gsap.to(rays, { opacity: 0.55, duration: 1 }); await wait(1200); if (skipped) return;
     mir.lightUp(60); await wait(26 * 60 + 200); if (skipped) return;
     fx.flash('rgba(255,243,196,.5)', 600); sfx.sparkle();
@@ -192,7 +180,7 @@ export async function playIntro(screen) {
   [bow, q('.cube')].forEach((el) => el.addEventListener('click', openGift));
   const done = new Promise((res) => { resolveEnter = res; });
   press(enter, () => { fx.flash('rgba(255,243,196,.9)', 800); sfx.fanfare(); fx.confetti(innerWidth / 2, innerHeight * 0.4, { n: 120 }); resolveEnter({ mirror: mir }); });
-  press(skip, () => { skipped = true; clearInterval(starDust); clearInterval(sparkTimer); gsap.ticker.remove(idleTick); gsap.globalTimeline.clear(); resolveEnter({ mirror: mir, skipped: true }); });
+  press(skip, () => { skipped = true; title.cancel(); clearInterval(starDust); clearInterval(sparkTimer); gsap.ticker.remove(idleTick); gsap.globalTimeline.clear(); resolveEnter({ mirror: mir, skipped: true }); });
   setTimeout(() => skip.classList.add('show'), 1200);
   return await done;
 }

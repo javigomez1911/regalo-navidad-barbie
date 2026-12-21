@@ -4,6 +4,14 @@ import { audio, sfx } from './audio.js';
 import { initFx, fx, enableGyro, onShake } from './fx.js';
 import { preload } from './art.js';
 import { $, h, wait, toast, press } from './ui.js';
+
+// ---- sin zoom accidental (pellizco, doble toque, ctrl+rueda, atajos de teclado) ----
+['gesturestart', 'gesturechange', 'gestureend'].forEach((e) => document.addEventListener(e, (ev) => ev.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', (ev) => { if (ev.touches.length > 1 || (ev.scale && ev.scale !== 1)) ev.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', (ev) => ev.preventDefault(), { passive: false });
+window.addEventListener('wheel', (ev) => { if (ev.ctrlKey) ev.preventDefault(); }, { passive: false });
+window.addEventListener('keydown', (ev) => { if ((ev.ctrlKey || ev.metaKey) && ['+', '-', '=', '_', '0'].includes(ev.key)) ev.preventDefault(); });
+
 import { playIntro } from './intro.js';
 import { createHub, GAMES } from './hub.js';
 import { createGameScreen } from './shell.js';
@@ -50,7 +58,7 @@ export const nav = {
 const start = $('#start'), startBtn = $('#start-btn'), bar = $('#start-bar');
 $('#start-title').textContent = CONFIG.title;
 (async () => {
-  await Promise.all([preload((p) => { bar.style.transform = `scaleX(${p})`; }), document.fonts ? Promise.all(['700 20px "Playfair Display"','italic 700 20px "Playfair Display"','400 20px "Playfair Display"','italic 500 20px "Cormorant Garamond"','400 20px Jost','500 20px Jost'].map((f) => document.fonts.load(f).catch(() => {}))) : null]);
+  await Promise.all([preload((p) => { bar.style.transform = `scaleX(${p})`; }), document.fonts ? Promise.all(['700 20px "Bodoni Moda"','italic 700 20px "Bodoni Moda"','400 20px "Bodoni Moda"','italic 500 20px "Bodoni Moda"','400 20px Outfit','500 20px Outfit'].map((f) => document.fonts.load(f).catch(() => {}))) : null]);
   startBtn.disabled = false; startBtn.textContent = 'Toca para comenzar'; start.classList.add('ready');
 })();
 press(startBtn, async () => {

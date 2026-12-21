@@ -37,18 +37,18 @@ export async function makeCaptureBlob() {
   const bg = x.createLinearGradient(0, 0, W, Hh); bg.addColorStop(0, '#fdf0ea'); bg.addColorStop(1, '#efc2c4'); x.fillStyle = bg; x.fillRect(0, 0, W, Hh);
   x.fillStyle = 'rgba(227,188,106,.18)'; for (let i = 0; i < 60; i++) { x.beginPath(); x.arc(Math.random() * W, Math.random() * Hh, 2 + Math.random() * 5, 0, 7); x.fill(); }
   const gold = x.createLinearGradient(0, 0, W, 0); gold.addColorStop(0, '#b8862f'); gold.addColorStop(0.5, '#f3dc98'); gold.addColorStop(1, '#b8862f');
-  x.textAlign = 'center'; x.fillStyle = '#a8782a'; x.font = '500 38px Jost, sans-serif'; x.fillText('NAVIDAD ' + new Date().getFullYear(), W / 2, 110);
-  x.fillStyle = '#4a1b2a'; x.font = 'italic 700 92px "Playfair Display", serif'; x.fillText('El Tocador de', W / 2, 230); x.fillStyle = '#a3122f'; x.font = 'italic 700 150px "Playfair Display", serif'; x.fillText(CONFIG.name, W / 2, 380);
+  x.textAlign = 'center'; x.fillStyle = '#a8782a'; x.font = '500 38px Outfit, sans-serif'; x.fillText('NAVIDAD ' + new Date().getFullYear(), W / 2, 110);
+  x.fillStyle = '#4a1b2a'; x.font = 'italic 700 92px "Bodoni Moda", serif'; x.fillText('El Tocador de', W / 2, 230); x.fillStyle = '#a3122f'; x.font = 'italic 700 150px "Bodoni Moda", serif'; x.fillText(CONFIG.name, W / 2, 380);
   x.strokeStyle = gold; x.lineWidth = 4; x.beginPath(); x.moveTo(W * 0.3, 430); x.lineTo(W * 0.7, 430); x.stroke();
-  x.fillStyle = '#7a3a4c'; x.font = '500 40px Jost, sans-serif'; x.fillText(prizes.length ? 'Mis regalos de la noche' : 'Esta noche brillé igual ✦', W / 2, 500);
+  x.fillStyle = '#7a3a4c'; x.font = '500 40px Outfit, sans-serif'; x.fillText(prizes.length ? 'Mis regalos de la noche' : 'Esta noche brillé igual ✦', W / 2, 500);
   prizes.forEach((p, i) => {
     const col = i % 2, row = Math.floor(i / 2), cx = col ? W * 0.74 : W * 0.26, cy = 700 + row * 520;
     x.save(); x.shadowColor = 'rgba(74,27,42,.2)'; x.shadowBlur = 30; x.shadowOffsetY = 10; x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.roundRect(cx - 230, cy - 230, 460, 470, 48); x.fill(); x.restore();
     x.strokeStyle = gold; x.lineWidth = 3; x.beginPath(); x.roundRect(cx - 230, cy - 230, 460, 470, 48); x.stroke();
     drawProduct(x, p.key, cx, cy - 20, 330);
-    x.fillStyle = '#4a1b2a'; x.font = '700 44px "Playfair Display", serif'; x.fillText(p.name, cx, cy + 205);
+    x.fillStyle = '#4a1b2a'; x.font = '700 44px "Bodoni Moda", serif'; x.fillText(p.name, cx, cy + 205);
   });
-  x.fillStyle = '#7a3a4c'; x.font = 'italic 500 40px "Cormorant Garamond", serif'; x.fillText(`Para ${CONFIG.from}: ¡mira lo que gané!  ♥`, W / 2, Hh - 100);
+  x.fillStyle = '#7a3a4c'; x.font = 'italic 500 40px "Bodoni Moda", serif'; x.fillText(`Para ${CONFIG.from}: ¡mira lo que gané!  ♥`, W / 2, Hh - 100);
   return new Promise((r) => c.toBlob(r, 'image/png'));
 }
 

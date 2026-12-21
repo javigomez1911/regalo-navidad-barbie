@@ -71,7 +71,7 @@ export function createWheelScreen(el, nav) {
     const hr = R * 0.17; z.save(); z.shadowColor = 'rgba(74,27,42,.5)'; z.shadowBlur = 10; z.shadowOffsetY = 3; z.fillStyle = gold(z, cx - hr, cx + hr); z.beginPath(); z.arc(cx, cy, hr, 0, TAU); z.fill(); z.restore();
     z.fillStyle = '#fff3d0'; z.beginPath(); z.arc(cx, cy, hr * 0.82, 0, TAU); z.fill();
     const hg = z.createRadialGradient(cx - hr * 0.3, cy - hr * 0.3, 1, cx, cy, hr * 0.8); hg.addColorStop(0, '#fff'); hg.addColorStop(1, '#e8c47a'); z.fillStyle = hg; z.beginPath(); z.arc(cx, cy, hr * 0.8, 0, TAU); z.fill();
-    z.fillStyle = '#a3122f'; z.font = `italic 700 ${hr * 1.25}px "Playfair Display", serif`; z.textAlign = 'center'; z.textBaseline = 'middle'; z.fillText('B', cx, cy + hr * 0.06);
+    z.fillStyle = '#a3122f'; z.font = `italic 700 ${hr * 1.25}px "Bodoni Moda", serif`; z.textAlign = 'center'; z.textBaseline = 'middle'; z.fillText('B', cx, cy + hr * 0.06);
   }
   function drawDisc(x) {
     x.save(); x.translate(cx, cy);
@@ -101,11 +101,11 @@ export function createWheelScreen(el, nav) {
         }
         x.restore();
       } else {
-        x.fillStyle = '#b8456a'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${r * 1.15}px "Playfair Display", serif`; x.fillText('♥', 0, cy0 + r * 0.06);
+        x.fillStyle = '#b8456a'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `${r * 1.15}px "Bodoni Moda", serif`; x.fillText('♥', 0, cy0 + r * 0.06);
       }
       x.lineWidth = S * 0.0055; x.strokeStyle = gold(x, -r, r); x.beginPath(); x.arc(0, cy0, r, 0, TAU); x.stroke();
       // estrellita decorativa hacia el centro
-      x.fillStyle = 'rgba(184,134,47,.75)'; x.font = `${S * 0.03}px "Playfair Display", serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦', 0, -rd * 0.36);
+      x.fillStyle = 'rgba(184,134,47,.75)'; x.font = `${S * 0.03}px "Bodoni Moda", serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✦', 0, -rd * 0.36);
       x.restore();
     }
     // pegs

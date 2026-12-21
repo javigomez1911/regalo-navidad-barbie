@@ -1,12 +1,8 @@
 /* El Tocador de Barbie — "rose champagne" */
-@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;font-display:swap;src:url(../fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-weight:300;font-display:swap;src:url(../fonts/jost-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(../fonts/jost-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Jost";font-weight:500 700;font-display:swap;src:url(../fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:400 900;font-style:normal;font-display:swap;src:url(../fonts/bodoni-moda-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:400 900;font-style:italic;font-display:swap;src:url(../fonts/bodoni-moda-italic.woff2) format("woff2")}
+@font-face{font-family:"Italiana";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/italiana-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:100 900;font-style:normal;font-display:swap;src:url(../fonts/outfit-normal.woff2) format("woff2")}
 
 :root{
   --blush:#fdf0ea; --rose:#f6d3cf; --dusty:#e9b7b9; --nude:#e9cdb8;
@@ -14,12 +10,12 @@
   --gold1:#fbefc4; --gold2:#e3bc6a; --gold3:#a8782a;
   --gold:linear-gradient(135deg,#fbefc4 0%,#e3bc6a 28%,#b8862f 52%,#f3dc98 74%,#c9993d 100%);
   --glass:rgba(255,255,255,.42); --glass-b:rgba(255,255,255,.7);
-  --disp:"Playfair Display",Georgia,serif; --ital:"Cormorant Garamond","Playfair Display",Georgia,serif; --sans:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Bodoni Moda",Georgia,serif; --ital:"Bodoni Moda",Georgia,serif; --sans:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;
   --tx:0; --ty:0;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f3cfcb;color:var(--ink);font-family:var(--sans);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#f3cfcb;color:var(--ink);font-family:var(--sans);touch-action:pan-y;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
 body{position:fixed;inset:0}
 img{-webkit-user-drag:none;user-drag:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
@@ -405,3 +401,7 @@ button:disabled{cursor:default}
 .hearts{gap:2px}.heart{width:12px;height:11px}
 .rain-list-cell{flex:1.7}
 .intro-hint{visibility:hidden}.intro-hint.on{visibility:visible}
+
+.shock{position:absolute;left:50%;top:44%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(255,243,196,.95);box-shadow:0 0 40px 8px rgba(255,214,120,.6),inset 0 0 30px rgba(255,214,120,.5);pointer-events:none;animation:shockW 1.3s ease-out forwards}
+@keyframes shockW{to{transform:scale(34);opacity:0;border-width:1px}}
+.intro-for,.prologue{display:none}

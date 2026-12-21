@@ -7,12 +7,12 @@ import { fx } from '../fx.js';
 
 // Estilos tipográficos aproximados (rótulos, no logotipos oficiales)
 const ST = {
-  didone: { font: '700 {s}px "Playfair Display", serif', up: true, track: 0.16 },
-  thin: { font: '400 {s}px "Playfair Display", serif', up: true, track: 0.3 },
-  sans: { font: '500 {s}px Jost, sans-serif', up: true, track: 0.3 },
-  boldsans: { font: '500 {s}px Jost, sans-serif', up: true, track: 0.05 },
-  italic: { font: 'italic 700 {s}px "Playfair Display", serif', up: false, track: 0.02 },
-  script: { font: 'italic 500 {s}px "Cormorant Garamond", serif', up: false, track: 0.02 },
+  didone: { font: '700 {s}px "Bodoni Moda", serif', up: true, track: 0.16 },
+  thin: { font: '400 {s}px "Bodoni Moda", serif', up: true, track: 0.3 },
+  sans: { font: '500 {s}px Outfit, sans-serif', up: true, track: 0.3 },
+  boldsans: { font: '500 {s}px Outfit, sans-serif', up: true, track: 0.05 },
+  italic: { font: 'italic 700 {s}px "Bodoni Moda", serif', up: false, track: 0.02 },
+  script: { font: 'italic 500 {s}px "Bodoni Moda", serif', up: false, track: 0.02 },
 };
 const BRANDS = [
   { n: 'Chanel', c: 'Moda y perfumes', st: 'didone', bg: '#ffffff', fg: '#111' },

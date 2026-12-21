@@ -26,7 +26,7 @@ function bagSprite(bw, bh, dpr) {
   x.fillStyle = gg; x.beginPath(); x.arc(bw * 0.72, 0.5, 6, 0, 7); x.fill(); x.fillStyle = '#fff'; x.globalAlpha = 0.6; x.beginPath(); x.arc(bw * 0.72 - 1.5, -1, 2, 0, 7); x.fill(); x.globalAlpha = 1;
   // etiqueta
   x.fillStyle = gg; x.beginPath(); x.roundRect(bw / 2 - 13, bh * 0.4, 26, 26, 7); x.fill();
-  x.fillStyle = '#6b3a14'; x.font = '700 17px "Playfair Display", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('B', bw / 2, bh * 0.4 + 14);
+  x.fillStyle = '#6b3a14'; x.font = '700 17px "Bodoni Moda", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('B', bw / 2, bh * 0.4 + 14);
   // asa
   x.strokeStyle = gg; x.lineWidth = 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(bw * 0.3, -6); x.quadraticCurveTo(bw / 2, -26, bw * 0.7, -6); x.stroke();
   return c;
@@ -157,7 +157,7 @@ export default {
         ctx.save(); ctx.translate(bx, H - bag.h / 2 - 10); ctx.rotate(lean); ctx.scale(1 / sq, sq);
         ctx.drawImage(bagC, -bag.w / 2 - 10, -bag.h / 2 - 22, bagC.width / dpr, bagC.height / dpr); ctx.restore();
         // textos flotantes
-        for (let i = texts.length - 1; i >= 0; i--) { const tx = texts[i]; tx.a += (dt || 0.016); if (tx.a > 1.1) { texts.splice(i, 1); continue; } ctx.globalAlpha = 1 - tx.a / 1.1; ctx.font = '600 15px Jost, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = tx.cls === 'bad' ? '#a3122f' : '#a8782a'; ctx.fillText(tx.s, clamp(tx.x, 60, W - 60), tx.y - tx.a * 40); ctx.globalAlpha = 1; }
+        for (let i = texts.length - 1; i >= 0; i--) { const tx = texts[i]; tx.a += (dt || 0.016); if (tx.a > 1.1) { texts.splice(i, 1); continue; } ctx.globalAlpha = 1 - tx.a / 1.1; ctx.font = '600 15px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = tx.cls === 'bad' ? '#a3122f' : '#a8782a'; ctx.fillText(tx.s, clamp(tx.x, 60, W - 60), tx.y - tx.a * 40); ctx.globalAlpha = 1; }
         if (hitFlash > 0) { ctx.fillStyle = `rgba(163,18,47,${hitFlash * 0.22})`; ctx.fillRect(0, 0, W, H); }
       },
       useHelp() { if (state !== 'play') return false; lives += c.helpExtraLives; sfx.love(); paint(); popText(bx, H - bag.h - 20, '+1 vida ♥', 'good'); fx.burst(innerRect().x + bx, innerRect().y + H - bag.h, { n: 30, colors: ['#e99aa8', '#d8607a', '#fff3c4'], shape: 'heart', speed: 260, g: 100, size: 10 }); return true; },
