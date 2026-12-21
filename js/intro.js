@@ -40,7 +40,7 @@ export function makeMirror() {
 }
 
 // ---------- Intro 3D ----------
-// ---------- Intro: título de polvo dorado → carrusel 3D de fotos → espejo con dedicatoria ----------
+// ---------- Intro: título de polvo dorado → esfera 3D de fotos → Entrar ----------
 const PHOTOS = [1, 2, 3, 4, 5].map((n) => `assets/intro/${n}.webp`);
 
 export async function playIntro(screen) {
@@ -48,91 +48,67 @@ export async function playIntro(screen) {
   let skipped = false, resolveEnter, stage = 'title';
   screen.classList.add('intro-screen'); screen.innerHTML = '';
   const dark = h('div', { class: 'intro-dark' }), glow = h('div', { class: 'intro-glow' }), rays = h('div', { class: 'intro-rays' });
-  const mir = makeMirror(); const mirWrap = h('div', { class: 'intro-mirror' }, mir.el);
-  const enter = h('button', { class: 'btn big enter-btn' }, 'Entrar');
+  const enter = h('button', { class: 'btn big enter-btn' }, 'Entrar ✦');
   const skip = h('button', { class: 'skip' }, 'Saltar ›');
 
-  // carrusel 3D
-  const cardW = Math.min(innerWidth * 0.4, 190), cardH = cardW * 4 / 3;
-  const N = PHOTOS.length, R = (cardW / 2) / Math.tan(Math.PI / N) * 1.32;
-  const ring = h('div', { class: 'ring' });
-  PHOTOS.forEach((src, i) => {
-    const card = h('div', { class: 'pcard' }, h('div', { class: 'pface front' }, h('img', { src, alt: '', draggable: false })), h('div', { class: 'pface back' }, h('i', {}, '♥')));
-    card.style.cssText = `width:${cardW}px;height:${cardH}px;margin:${-cardH / 2}px 0 0 ${-cardW / 2}px`;
-    ring.append(card);
-  });
-  const cards = [...ring.children];
-  const carousel = h('div', { class: 'carousel' }, ring, h('i', { class: 'c-floor' }));
+  // esfera de fotos en CSS 3D (puntos repartidos en espiral de Fibonacci)
+  const N = 46, R = Math.min(innerWidth * 0.36, 168);
+  const tw = R * 0.5, th = tw * 4 / 3;
+  const sphere = h('div', { class: 'sphere' });
+  const tiles = [];
+  for (let i = 0; i < N; i++) {
+    const y = 1 - 2 * (i + 0.5) / N, lat = Math.asin(y) * 180 / Math.PI, lon = (i * 137.508) % 360;
+    const t = h('div', { class: 'stile' }, h('img', { src: PHOTOS[i % PHOTOS.length], alt: '', draggable: false }));
+    t.style.cssText = `width:${tw}px;height:${th}px;margin:${-th / 2}px 0 0 ${-tw / 2}px`;
+    t._lon = lon; t._lat = lat; t._d = Math.random() * 0.6; sphere.append(t); tiles.push(t);
+  }
+  const place = (r) => tiles.forEach((t) => { t.style.transform = `rotateY(${t._lon}deg) rotateX(${-t._lat}deg) translateZ(${r}px)`; });
+  place(0);
+  const stageEl = h('div', { class: 'sphere-stage' }, sphere, h('i', { class: 'c-floor' }));
   const greet = h('div', { class: 'greet' }, h('div', { class: 'g1' }, 'Feliz Navidad,'), h('div', { class: 'g2' }, CONFIG.name));
-  const cont = h('button', { class: 'btn big cont-btn' }, 'Continuar ✦');
-  screen.append(dark, glow, rays, carousel, greet, mirWrap, cont, enter, skip);
+  screen.append(dark, glow, rays, stageEl, greet, enter, skip);
 
-  const scale = 1;
-  gsap.set([glow, rays, mirWrap, enter, cont, carousel, greet], { opacity: 0 });
-  gsap.set(mirWrap, { xPercent: -50, yPercent: -50, rotateX: 75, scale: 0.4, y: 140, transformPerspective: 900, transformOrigin: '50% 100%' });
-  gsap.set(enter, { xPercent: -50, y: 20 }); gsap.set(cont, { xPercent: -50, y: 20 }); enter.style.pointerEvents = 'none'; cont.style.pointerEvents = 'none';
+  gsap.set([glow, rays, enter, stageEl, greet], { opacity: 0 });
+  gsap.set(enter, { xPercent: -50, y: 20 }); enter.style.pointerEvents = 'none';
 
-  // título de partículas
   const title = playTitle(screen);
   const starDust = setInterval(() => { if (stage === 'title') fx.sparkle(Math.random() * innerWidth, Math.random() * innerHeight * 0.8, 1); }, 220);
 
-  // arrastrar para girar
-  const S = { base: 0, off: 0, speed: 0, drag: false, lx: 0 };
-  carousel.addEventListener('pointerdown', (e) => { S.drag = true; S.lx = e.clientX; carousel.setPointerCapture(e.pointerId); });
-  carousel.addEventListener('pointermove', (e) => { if (!S.drag) return; S.off += (e.clientX - S.lx) * 0.45; S.lx = e.clientX; });
-  ['pointerup', 'pointercancel'].forEach((ev) => carousel.addEventListener(ev, () => { S.drag = false; }));
+  // girar con el dedo / mouse (con inercia)
+  const S = { ry: 0, rx: -14, vy: 0, vx: 0, auto: 0, drag: false, lx: 0, ly: 0 };
+  stageEl.addEventListener('pointerdown', (e) => { S.drag = true; S.lx = e.clientX; S.ly = e.clientY; S.vy = S.vx = 0; stageEl.setPointerCapture(e.pointerId); });
+  stageEl.addEventListener('pointermove', (e) => { if (!S.drag) return; const dx = e.clientX - S.lx, dy = e.clientY - S.ly; S.lx = e.clientX; S.ly = e.clientY; S.vy = dx * 0.5; S.vx = -dy * 0.3; S.ry += S.vy; S.rx = Math.max(-60, Math.min(60, S.rx + S.vx)); });
+  ['pointerup', 'pointercancel'].forEach((ev) => stageEl.addEventListener(ev, () => { S.drag = false; }));
   const tick = (t, dt) => {
-    if (stage !== 'carousel' && stage !== 'cont') return;
-    S.base += S.speed * (dt / 1000);
-    gsap.set(ring, { rotationY: S.base + S.off, rotationX: -7 });
-    // el frente se ilumina
-    const rot = ((S.base + S.off) % 360 + 360) % 360;
-    cards.forEach((c, i) => { const a = ((i * 360 / N) + rot) % 360; const front = Math.cos(a * Math.PI / 180); c.style.filter = `brightness(${(0.55 + 0.45 * Math.max(0, front)).toFixed(2)})`; });
+    if (stage !== 'sphere') return; const k = Math.min(0.05, dt / 1000) * 60;
+    if (!S.drag) { S.ry += (S.vy + S.auto) * k; S.vy *= 0.95; S.rx += S.vx * k; S.vx *= 0.95; S.rx += (-14 - S.rx) * 0.02 * k; }
+    gsap.set(sphere, { rotationY: S.ry, rotationX: S.rx });
   };
   gsap.ticker.add(tick);
 
-  async function showCarousel() {
-    if (skipped) return; stage = 'carousel'; clearInterval(starDust);
+  async function showSphere() {
+    if (skipped) return; stage = 'sphere'; clearInterval(starDust);
     fx.flash('rgba(255,236,170,.8)', 900); sfx.whoosh(); fx.vibrate(20);
-    cards.forEach((c, i) => { c.style.transform = `rotateY(${i * 360 / N}deg) translateZ(0px)`; });
-    gsap.to(glow, { opacity: 1, duration: 1.4 }); gsap.to(rays, { opacity: 0.55, duration: 1.4 });
-    const o = { r: 0 }; S.speed = 260; S.base = 0;
-    gsap.set(carousel, { opacity: 1, y: 40, scale: 0.7 });
-    gsap.to(carousel, { y: -innerHeight * 0.08, scale: 1, duration: 2.4, ease: 'power3.out' });
-    gsap.to(o, { r: R, duration: 2.2, ease: 'back.out(1.25)', onUpdate: () => cards.forEach((c, i) => { c.style.transform = `rotateY(${i * 360 / N}deg) translateZ(${o.r}px)`; }) });
-    gsap.to(S, { speed: 22, duration: 3.6, ease: 'power3.out' });
-    const sp = setInterval(() => { if (stage === 'cont' || stage === 'carousel') { const r = carousel.getBoundingClientRect(); fx.sparkle(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 1); } else clearInterval(sp); }, 160);
-    // saludo letra por letra
+    gsap.to(glow, { opacity: 1, duration: 1.4 }); gsap.to(rays, { opacity: 0.5, duration: 1.4 });
+    S.vy = 14; S.auto = 0.28;
+    gsap.set(stageEl, { opacity: 1, y: 30, scale: 0.8 });
+    gsap.to(stageEl, { y: 0, scale: 1, duration: 2.4, ease: 'power3.out' });
+    // las fotos "estallan" desde el centro hasta la superficie, en cascada
+    tiles.forEach((t) => { const o = { r: 0 }; gsap.to(o, { r: R, duration: 1.6, delay: t._d, ease: 'back.out(1.5)', onUpdate: () => { t.style.transform = `rotateY(${t._lon}deg) rotateX(${-t._lat}deg) translateZ(${o.r}px)`; } }); });
+    const sp = setInterval(() => { if (stage !== 'sphere') return clearInterval(sp); const r = stageEl.getBoundingClientRect(); fx.sparkle(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 1); }, 150);
     const g1 = greet.querySelector('.g1'), g2 = greet.querySelector('.g2');
     [g1, g2].forEach((el) => { const t = el.textContent; el.innerHTML = [...t].map((ch) => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); });
     gsap.set(greet, { opacity: 1 });
     gsap.set(greet.querySelectorAll('span'), { opacity: 0, y: 26, filter: 'blur(8px)' });
-    gsap.to(greet.querySelectorAll('span'), { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.055, delay: 1.2 });
+    gsap.to(greet.querySelectorAll('span'), { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out', stagger: 0.055, delay: 1.3 });
     await wait(3600); if (skipped) return; sfx.sparkle();
-    gsap.to(cont, { opacity: 1, y: 0, duration: 0.8 }); cont.style.pointerEvents = 'auto'; stage = 'cont';
+    gsap.to(enter, { opacity: 1, y: 0, duration: 0.8 }); enter.style.pointerEvents = 'auto';
   }
-  title.promise.then(showCarousel);
-
-  async function showMirror() {
-    if (skipped) return; cont.style.pointerEvents = 'none'; stage = 'mirror'; sfx.fanfare(); fx.confetti(innerWidth / 2, innerHeight * 0.4, { n: 120 });
-    gsap.to([cont, greet], { opacity: 0, duration: 0.6 });
-    gsap.to(carousel, { scale: 1.5, y: -innerHeight * 0.25, opacity: 0, duration: 1.1, ease: 'power2.in' });
-    await wait(700); if (skipped) return;
-    sfx.whoosh(); gsap.to(mirWrap, { opacity: 1, rotateX: 0, scale: 1, y: 0, duration: 1.3, ease: 'back.out(1.25)' });
-    await wait(1200); if (skipped) return;
-    mir.lightUp(60); await wait(26 * 60 + 200); if (skipped) return;
-    fx.flash('rgba(255,243,196,.5)', 600); sfx.sparkle();
-    mirWrap.style.pointerEvents = 'auto';
-    const lines = CONFIG.dedication, wrap = mir.txt; wrap.innerHTML = '<div class="ded"></div>'; const ded = wrap.firstChild;
-    tapper(wrap, CONFIG.eggs.dedicationTaps, () => { sfx.love(); toast(CONFIG.eggs.dedicationText, 4200); fx.rain('heart', 26); });
-    for (let i = 0; i < lines.length; i++) { const ln = h('div', { class: 'ded-l' + (i === 0 ? ' first' : '') }); ded.append(ln); await typewriter(ln, lines[i], 62); if (skipped) return; await wait(350); }
-    gsap.to(enter, { opacity: 1, y: 0, duration: 0.8, delay: 0.3 }); enter.style.pointerEvents = 'auto';
-  }
-  press(cont, showMirror);
+  title.promise.then(showSphere);
 
   const done = new Promise((res) => { resolveEnter = res; });
-  press(enter, () => { fx.flash('rgba(255,243,196,.9)', 800); sfx.fanfare(); fx.confetti(innerWidth / 2, innerHeight * 0.4, { n: 120 }); gsap.ticker.remove(tick); resolveEnter({ mirror: mir }); });
-  press(skip, () => { skipped = true; title.cancel(); clearInterval(starDust); gsap.ticker.remove(tick); gsap.globalTimeline.clear(); resolveEnter({ mirror: mir, skipped: true }); });
+  press(enter, () => { fx.flash('rgba(255,243,196,.9)', 800); sfx.fanfare(); fx.confetti(innerWidth / 2, innerHeight * 0.4, { n: 120 }); stage = 'out'; gsap.ticker.remove(tick); resolveEnter({}); });
+  press(skip, () => { skipped = true; title.cancel(); clearInterval(starDust); gsap.ticker.remove(tick); gsap.globalTimeline.clear(); resolveEnter({ skipped: true }); });
   setTimeout(() => skip.classList.add('show'), 1200);
   return await done;
 }

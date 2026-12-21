@@ -1,5 +1,5 @@
 // Service worker: juega sin conexión. Se regenera con tools/build_meta.py
-const CACHE = 'tocador-barbie-1797818777';
+const CACHE = 'tocador-barbie-1797819064';
 const FILES = [
  "./",
  "index.html",
