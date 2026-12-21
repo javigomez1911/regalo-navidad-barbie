@@ -433,3 +433,11 @@ button:disabled{cursor:default}
 .stile{position:absolute;left:0;top:0;backface-visibility:hidden;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(243,210,122,.9),0 6px 14px rgba(0,0,0,.55);background:#2a1017}
 .stile img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .sphere-stage .c-floor{bottom:-2%}
+
+/* esfera fiel al original: fondo oscuro, hojas sin marco, se ven también las de atrás con poca opacidad */
+.sphere-stage{perspective:1400px;perspective-origin:50% 50%;display:flex;align-items:center;justify-content:center;top:10%;height:54%}
+.sphere-stage.grab{cursor:grabbing}
+.sphere-scale{transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
+.sphere{position:relative;left:0;top:0;width:1px;height:1px}
+.stile{backface-visibility:visible;border-radius:0;box-shadow:none;background:rgba(255,255,255,.04)}
+.sphere-stage .c-floor{display:none}

@@ -51,20 +51,25 @@ export async function playIntro(screen) {
   const enter = h('button', { class: 'btn big enter-btn' }, 'Entrar ✦');
   const skip = h('button', { class: 'skip' }, 'Saltar ›');
 
-  // esfera de fotos en CSS 3D (puntos repartidos en espiral de Fibonacci)
-  const N = 52, R = Math.min(innerWidth * 0.37, 172);
-  const tw = R * 0.37, th = tw * 4 / 3;
+  // ---- esfera de fotos (traducción fiel de "Globe Image Sphere", 21st.dev / systra-tools) ----
+  // 56 hojas repartidas en espiral de Fibonacci; cada una "de pie" sobre la esfera:
+  // rotateY(lon) rotateX(-lat) translateZ(radio). La profundidad se calcula por fotograma y va a la opacidad.
+  const RADIUS = 272, WIDTH = 64, HEIGHT = 86, TEMPO = 7, TILT_START = -14, COUNT = 56;
+  const GOLDEN = Math.PI * (3 - Math.sqrt(5)), RAD = Math.PI / 180;
+  const mass = Math.min(1.15, innerWidth / 520);
   const sphere = h('div', { class: 'sphere' });
-  const tiles = [];
-  for (let i = 0; i < N; i++) {
-    const y = 1 - 2 * (i + 0.5) / N, lat = Math.asin(y) * 180 / Math.PI, lon = (i * 137.508) % 360;
-    const t = h('div', { class: 'stile' }, h('img', { src: PHOTOS[i % PHOTOS.length], alt: '', draggable: false }));
-    t.style.cssText = `width:${tw}px;height:${th}px;margin:${-th / 2}px 0 0 ${-tw / 2}px`;
-    t._lon = lon; t._lat = lat; t._d = Math.random() * 0.6; { const lo = lon * Math.PI / 180, la = lat * Math.PI / 180; t._v = [Math.sin(lo) * Math.cos(la), Math.sin(la), Math.cos(lo) * Math.cos(la)]; } sphere.append(t); tiles.push(t);
+  const places = [];
+  for (let i = 0; i < COUNT; i++) {
+    const y = 1 - (i / (COUNT - 1)) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), ang = GOLDEN * i;
+    const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+    const lon = Math.atan2(x, z) * 180 / Math.PI, lat = Math.asin(y) * 180 / Math.PI;
+    const el = h('div', { class: 'stile' }, h('img', { src: PHOTOS[i % PHOTOS.length], alt: '', draggable: false }));
+    el.style.cssText = `width:${WIDTH}px;height:${HEIGHT}px;left:${-WIDTH / 2}px;top:${-HEIGHT / 2}px;transform:rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(${RADIUS}px)`;
+    sphere.append(el); places.push({ el, x, y, z });
   }
-  const place = (r) => tiles.forEach((t) => { t.style.transform = `rotateY(${t._lon}deg) rotateX(${-t._lat}deg) translateZ(${r}px)`; });
-  place(0);
-  const stageEl = h('div', { class: 'sphere-stage' }, sphere, h('i', { class: 'c-floor' }));
+  sphere.style.transform = `rotateX(${TILT_START}deg) rotateY(-25deg)`;
+  const scaler = h('div', { class: 'sphere-scale' }, sphere); scaler.style.transform = `scale(${mass})`;
+  const stageEl = h('div', { class: 'sphere-stage' }, scaler);
   const greet = h('div', { class: 'greet' }, h('div', { class: 'g1' }, 'Feliz Navidad,'), h('div', { class: 'g2' }, CONFIG.name));
   screen.append(dark, glow, rays, stageEl, greet, enter, skip);
 
@@ -74,18 +79,21 @@ export async function playIntro(screen) {
   const title = playTitle(screen);
   const starDust = setInterval(() => { if (stage === 'title') fx.sparkle(Math.random() * innerWidth, Math.random() * innerHeight * 0.8, 1); }, 220);
 
-  // girar con el dedo / mouse (con inercia)
-  const S = { ry: 0, rx: -14, vy: 0, vx: 0, auto: 0, drag: false, lx: 0, ly: 0 };
-  stageEl.addEventListener('pointerdown', (e) => { S.drag = true; S.lx = e.clientX; S.ly = e.clientY; S.vy = S.vx = 0; stageEl.setPointerCapture(e.pointerId); });
-  stageEl.addEventListener('pointermove', (e) => { if (!S.drag) return; const dx = e.clientX - S.lx, dy = e.clientY - S.ly; S.lx = e.clientX; S.ly = e.clientY; S.vy = dx * 0.5; S.vx = -dy * 0.3; S.ry += S.vy; S.rx = Math.max(-60, Math.min(60, S.rx + S.vx)); });
-  ['pointerup', 'pointercancel'].forEach((ev) => stageEl.addEventListener(ev, () => { S.drag = false; }));
-  const tick = (t, dt) => {
-    if (stage !== 'sphere') return; const k = Math.min(0.05, dt / 1000) * 60;
-    if (!S.drag) { S.ry += (S.vy + S.auto) * k; S.vy *= 0.95; S.rx += S.vx * k; S.vx *= 0.95; S.rx += (-14 - S.rx) * 0.02 * k; }
-    sphere.style.transform = `rotateX(${S.rx}deg) rotateY(${S.ry}deg)`;
-    // profundidad: las fotos del frente brillan y las de los bordes se atenúan
-    const R2 = Math.PI / 180, sy = Math.sin(S.ry * R2), cy = Math.cos(S.ry * R2), sx = Math.sin(S.rx * R2), cx = Math.cos(S.rx * R2);
-    for (const t of tiles) { const v = t._v, zy = -v[0] * sy + v[2] * cy, d = v[1] * sx + zy * cx, n = (d + 1) / 2; t.style.opacity = (0.12 + 0.88 * n * Math.sqrt(n)).toFixed(3); }
+  // girar: arrastrar gira y inclina (tope ±52°); al soltar sigue con inercia hasta el ritmo base
+  const S = { turn: -25, tilt: TILT_START, swing: 0, drag: false, mx: 0, my: 0, mt: 0 };
+  stageEl.addEventListener('pointerdown', (e) => { S.drag = true; S.mx = e.clientX; S.my = e.clientY; S.mt = performance.now(); stageEl.setPointerCapture(e.pointerId); stageEl.classList.add('grab'); });
+  stageEl.addEventListener('pointermove', (e) => { if (!S.drag) return; const dx = e.clientX - S.mx, dy = e.clientY - S.my, dt = Math.max(8, performance.now() - S.mt); S.turn += dx * 0.32; S.tilt = Math.max(-52, Math.min(52, S.tilt - dy * 0.22)); S.swing = (dx * 0.32 * 1000) / dt; S.mx = e.clientX; S.my = e.clientY; S.mt = performance.now(); });
+  const release = () => { S.drag = false; stageEl.classList.remove('grab'); S.swing = Math.max(-900, Math.min(900, S.swing)); };
+  ['pointerup', 'pointercancel'].forEach((ev) => stageEl.addEventListener(ev, release));
+  const tick = (t, delta) => {
+    if (stage !== 'sphere') return; const dt = Math.min(delta, 50) / 1000;
+    if (!S.drag) {
+      if (Math.abs(S.swing) > TEMPO) { S.turn += S.swing * dt; S.swing += (TEMPO - S.swing) * Math.min(1, dt * 1.6); }
+      else { S.turn += TEMPO * dt; S.swing = TEMPO; }
+    }
+    sphere.style.transform = `rotateX(${S.tilt}deg) rotateY(${S.turn}deg)`;
+    const sy = Math.sin(S.turn * RAD), cy = Math.cos(S.turn * RAD), sx = Math.sin(S.tilt * RAD), cx = Math.cos(S.tilt * RAD);
+    for (const p of places) { const depth = p.y * sx + (-p.x * sy + p.z * cy) * cx, n = (depth + 1) / 2; p.el.style.opacity = (0.07 + 0.93 * n * Math.sqrt(n)).toFixed(3); }
   };
   gsap.ticker.add(tick);
 
@@ -93,11 +101,8 @@ export async function playIntro(screen) {
     if (skipped) return; stage = 'sphere'; clearInterval(starDust);
     fx.flash('rgba(255,236,170,.8)', 900); sfx.whoosh(); fx.vibrate(20);
     gsap.to(glow, { opacity: 1, duration: 1.4 }); gsap.to(rays, { opacity: 0.5, duration: 1.4 });
-    S.vy = 14; S.auto = 0.28;
-    gsap.set(stageEl, { opacity: 1, y: 30, scale: 0.8 });
-    gsap.to(stageEl, { y: 0, scale: 1, duration: 2.4, ease: 'power3.out' });
-    // las fotos "estallan" desde el centro hasta la superficie, en cascada
-    tiles.forEach((t) => { const o = { r: 0 }; gsap.to(o, { r: R, duration: 1.6, delay: t._d, ease: 'back.out(1.5)', onUpdate: () => { t.style.transform = `rotateY(${t._lon}deg) rotateX(${-t._lat}deg) translateZ(${o.r}px)`; } }); });
+    S.swing = 240; // arranca con un giro rápido que se asienta solo
+    gsap.fromTo(stageEl, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' });
     const sp = setInterval(() => { if (stage !== 'sphere') return clearInterval(sp); const r = stageEl.getBoundingClientRect(); fx.sparkle(r.left + Math.random() * r.width, r.top + Math.random() * r.height, 1); }, 150);
     const g1 = greet.querySelector('.g1'), g2 = greet.querySelector('.g2');
     [g1, g2].forEach((el) => { const t = el.textContent; el.innerHTML = [...t].map((ch) => `<span>${ch === ' ' ? '&nbsp;' : ch}</span>`).join(''); });
