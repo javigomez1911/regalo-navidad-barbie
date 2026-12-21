@@ -15,7 +15,7 @@ export default {
   winText: 'Tu memoria es de otro nivel.',
   get rules() {
     const c = CONFIG.games.memory;
-    return [`Encuentra <b>${c.pairs} pares</b> en <b>${c.timeSeconds} s</b>.`, `Máximo <b>${c.maxErrors} errores</b>.`, `Cada <b>${c.shuffleEveryPairs} pares</b> las cartas restantes se <b>barajan</b>.`, `Cuidado con el <b>frasco roto</b>: te quita ${c.trapPenaltySeconds} s.`];
+    return [`Encuentra <b>${c.pairs} pares</b> en <b>${c.timeSeconds} s</b>.`, (c.maxErrors ? `Máximo <b>${c.maxErrors} errores</b>.` : 'Puedes equivocarte las veces que quieras.'), `Cada <b>${c.shuffleEveryPairs} pares</b> las cartas restantes se <b>barajan</b>.`, `Cuidado con el <b>frasco roto</b>: te quita ${c.trapPenaltySeconds} s.`];
   },
   create(env) {
     const c = env.cfg;
@@ -29,7 +29,7 @@ export default {
     const paintHud = () => {
       q('[data-t]').textContent = fmtTime(time); q('[data-t]').classList.toggle('danger', time <= 10);
       q('[data-bar]').style.transform = `scaleX(${Math.max(0, time / c.timeSeconds)})`;
-      q('[data-e]').textContent = `${errors}/${c.maxErrors}`; q('[data-p]').textContent = `${pairs}/${c.pairs}`;
+      q('[data-e]').textContent = c.maxErrors ? `${errors}/${c.maxErrors}` : `${errors}`; q('[data-p]').textContent = `${pairs}/${c.pairs}`;
     };
     const COLS = 5, ROWS = 5;
     const slotPos = (s) => ({ x: lay.ox + (s % COLS) * (lay.cw + lay.gx), y: lay.oy + Math.floor(s / COLS) * (lay.ch + lay.gy) });
@@ -84,7 +84,7 @@ export default {
         });
       } else {
         errors++; paintHud(); sfx.wrong(); fx.vibrate(40); env.shake(4, 220); a.el.classList.add('bad'); b.el.classList.add('bad');
-        if (errors >= c.maxErrors) { env.timeout(500, () => env.lose('Demasiados errores seguidos.')); return; }
+        if (c.maxErrors && errors >= c.maxErrors) { env.timeout(500, () => env.lose('Demasiados errores seguidos.')); return; }
         env.timeout(c.mismatchShowMs, () => { setUp(a, false); setUp(b, false); a.el.classList.remove('bad'); b.el.classList.remove('bad'); busy = false; });
       }
     }

@@ -48,27 +48,27 @@ export const CONFIG = {
   games: {
     memory: {
       pairs: 12,            // pares (24 cartas) + 1 carta trampa
-      timeSeconds: 90,      // tiempo total
-      maxErrors: 12,        // errores permitidos (pareja que no coincide)
-      shuffleEveryPairs: 4, // cada N pares, las cartas restantes se barajan
-      trapPenaltySeconds: 4,// segundos que resta la carta trampa
-      previewSeconds: 3,    // vistazo inicial a todas las cartas
+      timeSeconds: 150,     // tiempo total
+      maxErrors: 0,         // errores permitidos (0 = sin límite de errores; solo cuenta el tiempo)
+      shuffleEveryPairs: 6, // cada N pares, las cartas restantes se barajan
+      trapPenaltySeconds: 3,// segundos que resta la carta trampa
+      previewSeconds: 4,    // vistazo inicial a todas las cartas
       helpRevealSeconds: 2.5, // ayuda "Revelar": muestra todo (tiempo congelado)
       mismatchShowMs: 850,  // tiempo que se ven dos cartas distintas
     },
     rain: {
-      goal: 28,             // productos correctos a atrapar
-      lives: 4,             // vidas
+      goal: 22,             // productos correctos a atrapar
+      lives: 7,             // vidas
       listSize: 3,          // productos en la lista de objetivos
-      listChangeSeconds: 10, // la lista cambia cada N segundos
-      spawnPerSecStart: 1.2,// caída de objetos por segundo al inicio…
-      spawnPerSecEnd: 1.8,  // …y al final (sube con el progreso)
-      fallSpeedStart: 160,  // px/s al inicio (en pantalla de referencia 390px de ancho)
-      fallSpeedEnd: 260,    // px/s al final
-      targetShare: 0.55,    // % de objetos que son de la lista
-      brokenShare: 0.12,    // % de frascos rotos
+      listChangeSeconds: 14, // la lista cambia cada N segundos
+      spawnPerSecStart: 1.0,// caída de objetos por segundo al inicio…
+      spawnPerSecEnd: 1.5,  // …y al final (sube con el progreso)
+      fallSpeedStart: 135,  // px/s al inicio (en pantalla de referencia 390px de ancho)
+      fallSpeedEnd: 205,    // px/s al final
+      targetShare: 0.65,    // % de objetos que son de la lista
+      brokenShare: 0.08,    // % de frascos rotos
       windStartAtProgress: 0.5, // el viento aparece al llegar a esta fracción de la meta
-      windStrength: 55,     // px/s de desvío lateral (máx.)
+      windStrength: 35,     // px/s de desvío lateral (máx.)
       helpExtraLives: 1,    // ayuda: vidas extra
     },
     simon: {
@@ -94,10 +94,10 @@ export const CONFIG = {
     },
     puzzle: {
       size: 4,              // 4x4
-      maxMoves: 220,        // límite de movimientos (cada ficha desplazada cuenta 1)
-      timeSeconds: 240,     // tiempo máximo
-      previewSeconds: 6,    // la imagen de referencia se ve solo este tiempo
-      scrambleMoves: 40,    // movimientos de mezcla (siempre con solución garantizada)
+      maxMoves: 360,        // límite de movimientos (cada ficha desplazada cuenta 1)
+      timeSeconds: 360,     // tiempo máximo
+      previewSeconds: 8,    // la imagen de referencia se ve solo este tiempo
+      scrambleMoves: 30,    // movimientos de mezcla (siempre con solución garantizada)
       showNumbers: false,   // números en las fichas (false = más difícil)
       helpFreezeSeconds: 8, // ayuda: congela el tiempo y muestra la foto
     },
