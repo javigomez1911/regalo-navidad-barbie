@@ -52,15 +52,15 @@ export async function playIntro(screen) {
   const skip = h('button', { class: 'skip' }, 'Saltar ›');
 
   // esfera de fotos en CSS 3D (puntos repartidos en espiral de Fibonacci)
-  const N = 46, R = Math.min(innerWidth * 0.36, 168);
-  const tw = R * 0.5, th = tw * 4 / 3;
+  const N = 52, R = Math.min(innerWidth * 0.37, 172);
+  const tw = R * 0.37, th = tw * 4 / 3;
   const sphere = h('div', { class: 'sphere' });
   const tiles = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - 2 * (i + 0.5) / N, lat = Math.asin(y) * 180 / Math.PI, lon = (i * 137.508) % 360;
     const t = h('div', { class: 'stile' }, h('img', { src: PHOTOS[i % PHOTOS.length], alt: '', draggable: false }));
     t.style.cssText = `width:${tw}px;height:${th}px;margin:${-th / 2}px 0 0 ${-tw / 2}px`;
-    t._lon = lon; t._lat = lat; t._d = Math.random() * 0.6; sphere.append(t); tiles.push(t);
+    t._lon = lon; t._lat = lat; t._d = Math.random() * 0.6; { const lo = lon * Math.PI / 180, la = lat * Math.PI / 180; t._v = [Math.sin(lo) * Math.cos(la), Math.sin(la), Math.cos(lo) * Math.cos(la)]; } sphere.append(t); tiles.push(t);
   }
   const place = (r) => tiles.forEach((t) => { t.style.transform = `rotateY(${t._lon}deg) rotateX(${-t._lat}deg) translateZ(${r}px)`; });
   place(0);
@@ -82,7 +82,10 @@ export async function playIntro(screen) {
   const tick = (t, dt) => {
     if (stage !== 'sphere') return; const k = Math.min(0.05, dt / 1000) * 60;
     if (!S.drag) { S.ry += (S.vy + S.auto) * k; S.vy *= 0.95; S.rx += S.vx * k; S.vx *= 0.95; S.rx += (-14 - S.rx) * 0.02 * k; }
-    gsap.set(sphere, { rotationY: S.ry, rotationX: S.rx });
+    sphere.style.transform = `rotateX(${S.rx}deg) rotateY(${S.ry}deg)`;
+    // profundidad: las fotos del frente brillan y las de los bordes se atenúan
+    const R2 = Math.PI / 180, sy = Math.sin(S.ry * R2), cy = Math.cos(S.ry * R2), sx = Math.sin(S.rx * R2), cx = Math.cos(S.rx * R2);
+    for (const t of tiles) { const v = t._v, zy = -v[0] * sy + v[2] * cy, d = v[1] * sx + zy * cx, n = (d + 1) / 2; t.style.opacity = (0.12 + 0.88 * n * Math.sqrt(n)).toFixed(3); }
   };
   gsap.ticker.add(tick);
 
