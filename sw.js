@@ -1,11 +1,12 @@
 // Service worker: juega sin conexión. Se regenera con tools/build_meta.py
-const CACHE = 'tocador-barbie-1797819633';
+const CACHE = 'tocador-barbie-1797820139';
 const FILES = [
  "./",
  "index.html",
  "config.js",
  "manifest.webmanifest",
  "css/style.css",
+ "css/gift-reveal.css",
  "vendor/gsap.min.js",
  "assets/games/puzzle.webp",
  "assets/intro/1.webp",
@@ -44,6 +45,7 @@ const FILES = [
  "js/dev.js",
  "js/final.js",
  "js/fx.js",
+ "js/giftreveal.js",
  "js/hub.js",
  "js/intro.js",
  "js/main.js",

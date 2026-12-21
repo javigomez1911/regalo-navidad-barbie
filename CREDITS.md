@@ -17,6 +17,7 @@ Fotografías de producto con licencia libre (Wikimedia Commons, Pexels, Unsplash
 
 ## Código y recursos
 - GSAP (vendor/gsap.min.js) — GreenSock Standard License, uso gratuito.
+- Gift Reveal (animación del regalo en la ruleta): fancy-ui de RamaHerbin, MIT, vía 21st.dev.
 - Fuentes: Bodoni Moda, Italiana y Outfit (SIL Open Font License) vía Google Fonts.
 - Música y efectos: generados en el navegador con WebAudio (sin archivos).
 - Ilustraciones vectoriales de respaldo: propias (js/art.js).

@@ -5,6 +5,7 @@ import { sfx, audio } from './audio.js';
 import { fx, GOLDS } from './fx.js';
 import { A, drawProduct, productImg } from './art.js';
 import { h, press, modal, wait, clamp, animateTo } from './ui.js';
+import { createGift } from './giftreveal.js';
 
 const TAU = Math.PI * 2;
 export const dev = { force: null };
@@ -223,7 +224,11 @@ export function createWheelScreen(el, nav) {
   function prizeCard(entry, s) {
     const img = productImg(s.key, 'prize-img');
     const rays = h('div', { class: 'rays' });
-    const body = h('div', { class: 'prize-body' }, rays, h('div', { class: 'prize-photo' }, img), h('div', { class: 'prize-cap' }, 'Tu regalo de Navidad, ' + CONFIG.name), h('div', { class: 'prize-name' }, s.name));
+    const info = h('div', { class: 'prize-body' }, rays, h('div', { class: 'prize-photo' }, img), h('div', { class: 'prize-cap' }, 'Tu regalo de Navidad, ' + CONFIG.name), h('div', { class: 'prize-name' }, s.name));
+    const hint = h('div', { class: 'gift-hint' }, 'Toca el regalo ✦');
+    const gift = createGift({ content: info, size: Math.min(136, innerWidth * 0.33), color: '#c9577a', ribbonColor: '#f3dc98', glowColor: '#ffd28a', label: 'Abrir el regalo', onOpen: () => { hint.remove(); sfx.whoosh(); fx.vibrate([20, 40, 20]); setTimeout(() => { sfx.fanfare(); fx.confetti(innerWidth / 2, innerHeight * 0.38, { n: 120 }); m.el.classList.add('opened'); }, 1500); } });
+    const body = h('div', { class: 'gift-stage' }, gift.el, hint);
+    setTimeout(() => { if (!gift.open) gift.openIt(); }, 3800);
     const m = modal({
       cls: 'prize-card', body, actions: [{
         label: 'Guardar en mi tocador', primary: true, close: false, onClick: (api) => {
