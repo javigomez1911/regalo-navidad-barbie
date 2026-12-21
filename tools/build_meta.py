@@ -5,7 +5,7 @@ os.chdir(root)
 keys = [os.path.basename(f)[:-5] for f in sorted(glob.glob('assets/prizes/*.webp'))]
 json.dump({'prizes': keys, 'puzzle': os.path.exists('assets/games/puzzle.webp')}, open('assets/prizes/manifest.json', 'w'))
 files = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/style.css', 'vendor/gsap.min.js'] \
-  + sorted(glob.glob('js/*.js') + glob.glob('js/games/*.js') + glob.glob('fonts/*.woff2') + glob.glob('assets/*.png') + glob.glob('assets/*.webp') + glob.glob('assets/prizes/*.webp') + glob.glob('assets/games/*.webp')) + ['assets/prizes/manifest.json']
+  + sorted(glob.glob('js/*.js') + glob.glob('js/games/*.js') + glob.glob('fonts/*.woff2') + glob.glob('assets/*.png') + glob.glob('assets/*.webp') + glob.glob('assets/prizes/*.webp') + glob.glob('assets/games/*.webp') + glob.glob('assets/intro/*.webp')) + ['assets/prizes/manifest.json']
 files = [f.replace('\\', '/') for f in files]
 sw = open('sw.template.js', encoding='utf-8').read().replace('/*FILES*/[]', json.dumps(files, indent=1))
 import time
